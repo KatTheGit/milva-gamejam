@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b3u4ed5djuqod"
+path="res://.godot/imported/lv1_Kilu Mari Reinlender clip.wav-f54f04d3db1c965d7eeb485a0b7cb5fc.sample"
+
+[deps]
+
+source_file="res://assets/music/lv1_Kilu Mari Reinlender clip.wav"
+dest_files=["res://.godot/imported/lv1_Kilu Mari Reinlender clip.wav-f54f04d3db1c965d7eeb485a0b7cb5fc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

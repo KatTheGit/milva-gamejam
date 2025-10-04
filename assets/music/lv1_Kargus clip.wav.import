@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ddrhuq8sxsitc"
+path="res://.godot/imported/lv1_Kargus clip.wav-31204740443520bab07c29fff28ed2dc.sample"
+
+[deps]
+
+source_file="res://assets/music/lv1_Kargus clip.wav"
+dest_files=["res://.godot/imported/lv1_Kargus clip.wav-31204740443520bab07c29fff28ed2dc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

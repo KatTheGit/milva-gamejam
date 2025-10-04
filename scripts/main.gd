@@ -1,0 +1,160 @@
+extends Node2D
+
+# option "template"
+var option = preload("res://scenes/option.tscn")
+var level1 = preload("res://scenes/level1.tscn")
+
+@export var option_container: Node2D
+## How much the option is shrunk during the animation.
+## 1.0 = not shrunk at all, 0.1 = super small
+@export var bobbing: float = 0.95
+@export var option_x_spacing: float = 250.0
+@export var option_y_spacing: float = 120.0
+@onready var audio_player = $AudioStreamPlayer2D
+
+var level = 0
+var true_level = 0
+var stage = 0
+
+var correct_guesses = 0
+var wrong_guesses = 0
+
+# super ugly zone
+var lv1_correct: float = 120.0
+var lv1_wrong = [200.0, 60.0, 40.0, 150.0]
+var lv1_song = preload("res://assets/music/lv1_Kargus clip.wav")
+var lv1_texture_correct = preload("res://assets/correct/Level_1_-_Kargus.png")
+var lv1_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						]
+var lv2_correct: float = 120.0
+var lv2_wrong = [200.0, 60.0, 40.0, 190.0]
+var lv2_texture_correct = preload("res://assets/correct/Level_1_-_Kilu-Mari_reinlender.png")
+var lv2_song = preload("res://assets/music/lv1_Kilu Mari Reinlender clip.wav")
+var lv2_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						]
+var lv3_correct: float = 120.0
+var lv3_wrong = [200.0, 60.0, 40.0, 190.0]
+var lv3_texture_correct = preload("res://assets/correct/Level_1_-_Paaveljoni_polka.png")
+var lv3_song = preload("res://assets/music/lv1_Paaveljoni Polka clip.wav")
+var lv3_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						]
+var lv4_correct: float = 120.0
+var lv4_wrong = [200.0, 60.0, 40.0, 190.0]
+var lv4_texture_correct = preload("res://assets/correct/Level_1_-_Polka_Põdrajaht.png")
+var lv4_song = preload("res://assets/music/lv1_Polka Põdrajaht Clip.wav")
+var lv4_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						]
+
+var randomised_levels = [0, 1, 2, 3]
+func _ready() -> void:
+	self.add_child(level1.instantiate())
+	randomised_levels.shuffle()
+
+var level_finished = true;
+# reset this when lvl restarts
+var lv_timer: float = 0.0
+var correct_option_index = 0
+var rng = RandomNumberGenerator.new()
+func _physics_process(delta: float) -> void:
+	# Set up the level
+	if level_finished:
+		lv_timer += delta
+		var correct: float
+		var wrong = []
+		var song
+		var textures_wrong = []
+		
+		if !audio_player.is_playing() and lv_timer < 0.5:
+			level = randomised_levels[true_level]
+
+		match level:
+			0: correct = lv1_correct; wrong = lv1_wrong.duplicate(); song = lv1_song.duplicate(); textures_wrong = lv1_textures_wrong.duplicate()
+			1: correct = lv2_correct; wrong = lv2_wrong.duplicate(); song = lv2_song.duplicate(); textures_wrong = lv2_textures_wrong.duplicate()
+			2: correct = lv3_correct; wrong = lv3_wrong.duplicate(); song = lv3_song.duplicate(); textures_wrong = lv3_textures_wrong.duplicate()
+			3: correct = lv4_correct; wrong = lv4_wrong.duplicate(); song = lv4_song.duplicate(); textures_wrong = lv4_textures_wrong.duplicate()
+		
+		# this all only runs once
+		if !audio_player.is_playing() and lv_timer < 0.5:
+			print("Playing the song...")
+			audio_player.stream = song
+			audio_player.play()
+		
+		# skip below code if it's too early
+		if lv_timer >= 2.5:
+			# PLACE DOWN OPTIONS
+			var correct_index = rng.randi_range(0, 3)
+			correct_option_index = correct_index
+			print("correct index: ", correct_index, " and correct BPM: ", correct)
+			for x in range(0, 4):
+				var this_texture;
+				var this_bpm: float;
+				# if this is the right option
+				if x == correct_index:
+					match level:
+						0: this_texture = lv1_texture_correct
+						1: this_texture = lv2_texture_correct
+						2: this_texture = lv3_texture_correct
+						3: this_texture = lv4_texture_correct
+					this_bpm = correct
+				# if this is the wrong option
+				else:
+					textures_wrong.shuffle()
+					this_texture = textures_wrong[0]
+					print(level, true_level)
+					textures_wrong.remove_at(0)
+					wrong.shuffle()
+					this_bpm = wrong[0]
+					# make sure we dont use this one again
+					wrong.remove_at(0)
+				
+				var this_position: Vector2
+				match x:
+					0: this_position = Vector2(0.0*option_x_spacing, 0.0*option_y_spacing)
+					1: this_position = Vector2(1.0*option_x_spacing, 0.0*option_y_spacing)
+					2: this_position = Vector2(2.0*option_x_spacing, 0.0*option_y_spacing)
+					3: this_position = Vector2(3.0*option_x_spacing, 0.0*option_y_spacing)
+				var id = x
+
+				add_option(this_bpm, this_position, id, this_texture)
+				print("Added option of index ", x, " with BPM ", this_bpm)
+			level_finished = false
+	pass
+
+
+func add_option(bpm: float, new_position: Vector2, id: int, texture) -> void:
+	var new_option = option.instantiate()
+	new_option.bpm = bpm
+	new_option.identifier = id
+	new_option.bobbing = bobbing
+	new_option.get_child(0).get_child(0).texture = texture
+	new_option.position = new_position
+	option_container.add_child(new_option)
+
+func was_selected(identifier: int):
+	print("Selected option index: ", identifier)
+	if identifier == correct_option_index:
+		print("Correct option!")
+		correct_guesses += 1
+	else:
+		print("Wrong option! You are forever banished")
+		wrong_guesses += 1
+		
+	# empty the scene
+	option_container.get_child(0).queue_free()
+	option_container.get_child(1).queue_free()
+	option_container.get_child(2).queue_free()
+	option_container.get_child(3).queue_free()
+	level_finished = true
+	lv_timer = 0
+	true_level += 1
+	print()
+	print("Restarting the level!") # haha penis
+	print()

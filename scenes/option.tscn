@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://ciuhnhrdi4o3b"]
+
+[ext_resource type="Script" uid="uid://5kbb020srtkn" path="res://scripts/option.gd" id="1_4u85i"]
+[ext_resource type="Texture2D" uid="uid://briiirshqt8lo" path="res://assets/correct/Level_1_-_Kargus.png" id="2_4u85i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4u85i"]
+size = Vector2(4228.5728, 2809.5244)
+
+[node name="Option" type="Node2D"]
+script = ExtResource("1_4u85i")
+
+[node name="Area2D" type="Area2D" parent="."]
+texture_filter = 2
+scale = Vector2(0.06, 0.06)
+
+[node name="TextureRect" type="TextureRect" parent="Area2D"]
+texture_filter = 4
+offset_left = -226.0
+offset_top = -104.0
+offset_right = 3870.0
+offset_bottom = 1610.0
+texture = ExtResource("2_4u85i")
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1814.2856, 721.42834)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_4u85i")
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

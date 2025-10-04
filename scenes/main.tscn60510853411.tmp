@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://b36owa1gdbwu"]
+
+[ext_resource type="Script" uid="uid://bu324tnvo5w5q" path="res://scripts/main.gd" id="1_o5qli"]
+
+[node name="Main" type="Node2D" node_paths=PackedStringArray("background", "option_container")]
+script = ExtResource("1_o5qli")
+background = NodePath("Background")
+option_container = NodePath("OptionContainer")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Background" type="Node2D" parent="."]
+position = Vector2(-960, -536)
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="OptionContainer" type="Node2D" parent="."]
+position = Vector2(-312, 41)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
