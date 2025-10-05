@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3 uid="uid://dwetlkvtgyouw"]
+
+[ext_resource type="Script" uid="uid://iybpiph7ordi" path="res://scripts/credits_screen.gd" id="1_ie4wh"]
+[ext_resource type="Texture2D" uid="uid://cwvdc3ay3ed87" path="res://assets/menus/Credits background.png" id="1_p8ydj"]
+[ext_resource type="Texture2D" uid="uid://cmvrr3vtroxov" path="res://assets/menus/Credits text.png" id="2_7h8bn"]
+[ext_resource type="Texture2D" uid="uid://iu32l773oogg" path="res://assets/menus/Credits screen@5x.png" id="3_u2d4t"]
+[ext_resource type="Texture2D" uid="uid://c8a3rcj5qx5p4" path="res://assets/menus/Credits_button.png" id="3_vy8yr"]
+[ext_resource type="Texture2D" uid="uid://ykm7w3of23ns" path="res://assets/menus/Credits_button 2.png" id="4_u2d4t"]
+[ext_resource type="Texture2D" uid="uid://ds4yt7p8vkoee" path="res://assets/menus/paper-texture.jpg" id="5_n48si"]
+[ext_resource type="AudioStream" uid="uid://cxm0q1k5g4bcj" path="res://assets/menus/Credits Theme.wav" id="6_7h8bn"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oy4jq"]
+blend_mode = 3
+
+[node name="Credits screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ie4wh")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_p8ydj")
+stretch_mode = 6
+
+[node name="Text" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 122.0
+offset_top = 102.0
+offset_right = 4934.0
+offset_bottom = 4115.0
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_7h8bn")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1044.9999
+offset_top = 160.99998
+offset_right = 4085.0
+offset_bottom = 3192.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_u2d4t")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1600.0
+offset_top = 68.0
+offset_right = 1823.0
+offset_bottom = 278.0
+texture_normal = ExtResource("3_vy8yr")
+texture_hover = ExtResource("4_u2d4t")
+
+[node name="Paper Texture" type="TextureRect" parent="."]
+material = SubResource("CanvasItemMaterial_oy4jq")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.45, 0.45)
+mouse_filter = 2
+texture = ExtResource("5_n48si")
+
+[node name="Background music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_7h8bn")
+autoplay = true
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

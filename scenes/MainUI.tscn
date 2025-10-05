@@ -1,0 +1,95 @@
+[gd_scene load_steps=13 format=3 uid="uid://b75petqx152ej"]
+
+[ext_resource type="Texture2D" uid="uid://ckvm6hxbpqb0k" path="res://assets/menus/Untitled_Artwork 5.png" id="1_j4ict"]
+[ext_resource type="Script" uid="uid://b20afy5wggy83" path="res://scripts/main_ui.gd" id="1_mf77p"]
+[ext_resource type="Texture2D" uid="uid://dn15lg61ajvyv" path="res://assets/menus/Play Button UI.png" id="2_hl57p"]
+[ext_resource type="Texture2D" uid="uid://c61ynqyulq4o2" path="res://assets/menus/Play_button.png" id="3_hl57p"]
+[ext_resource type="Texture2D" uid="uid://dpaxl42d161nk" path="res://assets/menus/Exit Button UI.png" id="4_1qryd"]
+[ext_resource type="Texture2D" uid="uid://judf15q0s4qh" path="res://assets/menus/Exit_button 2.png" id="5_aum4e"]
+[ext_resource type="Texture2D" uid="uid://c8a3rcj5qx5p4" path="res://assets/menus/Credits_button.png" id="6_51wrm"]
+[ext_resource type="Texture2D" uid="uid://ykm7w3of23ns" path="res://assets/menus/Credits_button 2.png" id="7_aum4e"]
+[ext_resource type="Texture2D" uid="uid://brcxdxfhel8xv" path="res://assets/menus/Asset 4@5x.png" id="8_8xjv5"]
+[ext_resource type="Texture2D" uid="uid://ds4yt7p8vkoee" path="res://assets/menus/paper-texture.jpg" id="9_0fmn1"]
+[ext_resource type="AudioStream" uid="uid://lmlocsdwwdvu" path="res://assets/menus/Main Screen Theme (1).wav" id="10_0fmn1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_3osgn"]
+blend_mode = 3
+
+[node name="MainUI" type="Control" node_paths=PackedStringArray("audio_player")]
+layout_mode = 3
+anchor_right = 1.667
+anchor_bottom = 1.667
+offset_right = -0.3840332
+offset_bottom = -0.21606445
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mf77p")
+audio_player = NodePath("AudioStreamPlayer2D")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_j4ict")
+stretch_mode = 6
+
+[node name="Play button" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 190.0
+offset_top = 756.99994
+offset_right = 722.0
+offset_bottom = 979.99994
+texture_normal = ExtResource("2_hl57p")
+texture_hover = ExtResource("3_hl57p")
+
+[node name="Exit button" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1208.0
+offset_top = 761.0
+offset_right = 1740.0
+offset_bottom = 984.0
+texture_normal = ExtResource("4_1qryd")
+texture_hover = ExtResource("5_aum4e")
+
+[node name="Credits button" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 857.0
+offset_top = 759.0
+offset_right = 1080.0
+offset_bottom = 982.0
+texture_normal = ExtResource("6_51wrm")
+texture_hover = ExtResource("7_aum4e")
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 507.99997
+offset_top = 54.999996
+offset_right = 5152.0
+offset_bottom = 1728.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_8xjv5")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+material = SubResource("CanvasItemMaterial_3osgn")
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.45, 0.45)
+mouse_filter = 2
+texture = ExtResource("9_0fmn1")
+
+[node name="Background music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_0fmn1")
+autoplay = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[connection signal="focus_entered" from="Play button" to="." method="_on_play_button_focus_entered"]
+[connection signal="mouse_entered" from="Play button" to="." method="_on_play_button_mouse_entered"]
+[connection signal="pressed" from="Play button" to="." method="_on_play_button_pressed"]
+[connection signal="focus_entered" from="Exit button" to="." method="_on_exit_button_focus_entered"]
+[connection signal="mouse_entered" from="Exit button" to="." method="_on_exit_button_mouse_entered"]
+[connection signal="pressed" from="Exit button" to="." method="_on_exit_button_pressed"]
+[connection signal="focus_entered" from="Credits button" to="." method="_on_credits_button_focus_entered"]
+[connection signal="mouse_entered" from="Credits button" to="." method="_on_credits_button_mouse_entered"]
+[connection signal="pressed" from="Credits button" to="." method="_on_credits_button_pressed"]

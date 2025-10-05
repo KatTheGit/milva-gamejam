@@ -3,7 +3,7 @@ extends Node2D
 # option "template"
 var option = preload("res://scenes/option.tscn")
 var level1 = preload("res://scenes/level1.tscn")
-var level2 = preload("res://scenes/level1.tscn")
+var level2 = preload("res://scenes/level2.tscn")
 
 @export var option_container: Node2D
 ## How much the option is shrunk during the animation.
@@ -21,7 +21,7 @@ var correct_guesses = 0
 var wrong_guesses = 0
 
 # super ugly zone
-var lv1_correct: float = 120.0
+var lv1_correct: float = 130.0
 var lv1_wrong = [200.0, 60.0, 40.0, 150.0]
 var lv1_song = preload("res://assets/music/lv1_Kargus clip.wav")
 var lv1_song_long = preload("res://assets/music/lv1_Kargus long clip.wav")
@@ -29,35 +29,67 @@ var lv1_texture_correct = preload("res://assets/correct/Level_1_-_Kargus.png")
 var lv1_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
 						  preload("res://assets/wrong/Wrong_2.png"),
 						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
+						  preload("res://assets/wrong/Wrong_5.png"),
+						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
+						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_1_-_Kilu-Mari_reinlender.png"),
 						]
-var lv2_correct: float = 120.0
+var lv2_correct: float = 112.0
 var lv2_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv2_texture_correct = preload("res://assets/correct/Level_1_-_Kilu-Mari_reinlender.png")
 var lv2_song = preload("res://assets/music/lv1_Kilu Mari Reinlender clip.wav")
 var lv2_song_long = preload("res://assets/music/lv1_Kilu long clip.wav")
-var lv2_textures_wrong = [preload("res://assets/wrong/Wrong_4.png"),
+var lv2_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
 						  preload("res://assets/wrong/Wrong_5.png"),
 						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
+						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_1_-_Kargus.png"),
 						]
-var lv3_correct: float = 120.0
+var lv3_correct: float = 82.0
 var lv3_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv3_texture_correct = preload("res://assets/correct/Level_1_-_Paaveljoni_polka.png")
 var lv3_song = preload("res://assets/music/lv1_Paaveljoni Polka clip.wav")
 var lv3_song_long = preload("res://assets/music/lv1_Paaveljoni long clip.wav")
-var lv3_textures_wrong = [preload("res://assets/wrong/Wrong_7.png"),
+var lv3_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
+						  preload("res://assets/wrong/Wrong_5.png"),
+						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
 						  preload("res://assets/wrong/Wrong_8.png"),
 						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_1_-_Polka_Põdrajaht.png"),
 						]
-var lv4_correct: float = 120.0
+var lv4_correct: float = 75.0
 var lv4_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv4_texture_correct = preload("res://assets/correct/Level_1_-_Polka_Põdrajaht.png")
 var lv4_song = preload("res://assets/music/lv1_Polka Põdrajaht Clip.wav")
 var lv4_song_long = preload("res://assets/music/lv1_Polka Põdrajaht long clip.wav")
-var lv4_textures_wrong = [preload("res://assets/wrong/Wrong_10.png"),
+var lv4_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
 						  preload("res://assets/wrong/Wrong_5.png"),
 						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
+						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_1_-_Paaveljoni_polka.png"),
 						]
-var lv21_correct: float = 120.0
+var lv21_correct: float = 67.0
 var lv21_wrong = [200.0, 60.0, 40.0, 150.0]
 var lv21_song = preload("res://assets/music/lv2_Jooksupolka clip.wav")
 var lv21_texture_correct = preload("res://assets/correct/Level_2_-_Jooksupolka.png")
@@ -65,39 +97,72 @@ var lv21_song_long = preload("res://assets/music/lv2_Jooksupolka longer clip.wav
 var lv21_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
 						  preload("res://assets/wrong/Wrong_2.png"),
 						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
+						  preload("res://assets/wrong/Wrong_5.png"),
+						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
+						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_2_-_Kükitamistants.png"),
 						]
-var lv22_correct: float = 120.0
+var lv22_correct: float = 84.0
 var lv22_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv22_texture_correct = preload("res://assets/correct/Level_2_-_Kükitamistants.png")
 var lv22_song = preload("res://assets/music/lv2_Kukitamistants clip.wav")
 var lv22_song_long = preload("res://assets/music/lv2_Kukitamistants long clip.wav")
-var lv22_textures_wrong = [preload("res://assets/wrong/Wrong_4.png"),
+var lv22_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
 						  preload("res://assets/wrong/Wrong_5.png"),
 						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
+						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_2_-_Jooksupolka.png"),
 						]
-var lv23_correct: float = 120.0
+var lv23_correct: float = 104.0
 var lv23_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv23_texture_correct = preload("res://assets/correct/Level_2_-_Parmupilli_polka.png")
 var lv23_song = preload("res://assets/music/lv2_Parmupilli Polka clip.wav")
 var lv23_song_long = preload("res://assets/music/lv2_Parmupilli Polka longer clip.wav")
-var lv23_textures_wrong = [preload("res://assets/wrong/Wrong_7.png"),
+var lv23_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
+						  preload("res://assets/wrong/Wrong_5.png"),
+						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
 						  preload("res://assets/wrong/Wrong_8.png"),
 						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/correct/Level_2_-_Virulaste_tants.png"),
 						]
-var lv24_correct: float = 120.0
+var lv24_correct: float = 83.0
 var lv24_wrong = [200.0, 60.0, 40.0, 190.0]
 var lv24_texture_correct = preload("res://assets/correct/Level_2_-_Virulaste_tants.png")
 var lv24_song = preload("res://assets/music/lv2_Virulaste Tants Clip.wav")
 var lv24_song_long = preload("res://assets/music/lv2_Virulaste Tants long Clip.wav")
-var lv24_textures_wrong = [preload("res://assets/wrong/Wrong_10.png"),
+var lv24_textures_wrong = [preload("res://assets/wrong/Wrong_1.png"),
+						  preload("res://assets/wrong/Wrong_2.png"),
+						  preload("res://assets/wrong/Wrong_3.png"),
+						  preload("res://assets/wrong/Wrong_4.png"),
+						  preload("res://assets/wrong/Wrong_5.png"),
 						  preload("res://assets/wrong/Wrong_6.png"),
+						  preload("res://assets/wrong/Wrong_7.png"),
 						  preload("res://assets/wrong/Wrong_8.png"),
+						  preload("res://assets/wrong/Wrong_9.png"),
+						  preload("res://assets/wrong/Wrong_10.png"),
+						  preload("res://assets/correct/Level_2_-_Parmupilli_polka.png"),
 						]
+
 
 var randomised_levels = [0, 1, 2, 3]
 func _ready() -> void:
 	self.add_child(level1.instantiate())
 	randomised_levels.shuffle()
+	
 
 var song_long;
 var level_finished = true;
@@ -105,7 +170,11 @@ var level_finished = true;
 var lv_timer: float = 0.0
 var correct_option_index = 0
 var rng = RandomNumberGenerator.new()
+var first_time = true
 func _physics_process(delta: float) -> void:
+	if first_time:
+		await get_tree().create_timer(1.0).timeout
+		first_time = false
 	# Set up the level
 	if level_finished:
 		lv_timer += delta
@@ -204,7 +273,19 @@ func was_selected(identifier: int):
 		correct_guesses += 1
 		audio_player.stream = song_long
 		audio_player.play()
-		await get_tree().create_timer(12.0).timeout
+		var sleep_time = 0.0
+		match level:
+			0: sleep_time = 11.29
+			1: sleep_time = 14.22
+			2: sleep_time = 9.47
+			3: sleep_time = 10.71
+		if stage == 1:
+			match level:
+				0: sleep_time = 15.18
+				1: sleep_time = 17.46
+				2: sleep_time = 12.60
+				3: sleep_time = 12.38
+		await get_tree().create_timer(sleep_time).timeout
 	else:
 		print("Wrong option! You are forever banished")
 		wrong_guesses += 1
@@ -214,7 +295,11 @@ func was_selected(identifier: int):
 	true_level += 1
 	if true_level == 4:
 		true_level = 0;
-		stage += 1
+		if wrong_guesses < 3:
+			stage += 1
+			self.add_child(level2.instantiate())
+		if stage == 2:
+			get_tree().change_scene_to_file("res://scenes/credits_screen.tscn")
 	print()
 	print("Restarting the level!") # haha penis
 	print()

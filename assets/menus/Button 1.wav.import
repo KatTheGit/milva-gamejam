@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://csmbd6qhrvob2"
+path="res://.godot/imported/Button 1.wav-de6301ee6c8af8f7cc924d156741f5c5.sample"
+
+[deps]
+
+source_file="res://assets/menus/Button 1.wav"
+dest_files=["res://.godot/imported/Button 1.wav-de6301ee6c8af8f7cc924d156741f5c5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

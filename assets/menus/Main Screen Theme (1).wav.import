@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lmlocsdwwdvu"
+path="res://.godot/imported/Main Screen Theme (1).wav-1a4f776ca6bdab0d6b35844c41ba1a6f.sample"
+
+[deps]
+
+source_file="res://assets/menus/Main Screen Theme (1).wav"
+dest_files=["res://.godot/imported/Main Screen Theme (1).wav-1a4f776ca6bdab0d6b35844c41ba1a6f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

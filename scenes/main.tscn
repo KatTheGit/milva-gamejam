@@ -1,8 +1,13 @@
-[gd_scene load_steps=2 format=3 uid="uid://b36owa1gdbwu"]
+[gd_scene load_steps=4 format=3 uid="uid://b36owa1gdbwu"]
 
 [ext_resource type="Script" uid="uid://bu324tnvo5w5q" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://ds4yt7p8vkoee" path="res://assets/menus/paper-texture.jpg" id="2_0wfyh"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sugp2"]
+blend_mode = 3
 
 [node name="Main" type="Node2D" node_paths=PackedStringArray("option_container")]
+scale = Vector2(2, 2)
 script = ExtResource("1_o5qli")
 option_container = NodePath("OptionContainer")
 option_x_spacing = 232.0
@@ -13,3 +18,17 @@ option_x_spacing = 232.0
 position = Vector2(-456, -248)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Papertexture" type="Node2D" parent="."]
+z_index = 10
+position = Vector2(-480, -273)
+scale = Vector2(0.5, 0.5)
+
+[node name="TextureRect2" type="TextureRect" parent="Papertexture"]
+z_index = 10
+material = SubResource("CanvasItemMaterial_sugp2")
+offset_right = 4500.0
+offset_bottom = 3000.0
+scale = Vector2(0.45, 0.45)
+mouse_filter = 2
+texture = ExtResource("2_0wfyh")
