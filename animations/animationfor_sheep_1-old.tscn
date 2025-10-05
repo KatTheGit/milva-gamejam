@@ -1,0 +1,91 @@
+[gd_scene load_steps=7 format=3 uid="uid://ct4plpblfcks8"]
+
+[ext_resource type="Texture2D" uid="uid://bkntcs6b3wah3" path="res://assets/lamb body standing.png" id="1_ukuvd"]
+[ext_resource type="Texture2D" uid="uid://cyjq0a0cnev1l" path="res://assets/lamb ears.png" id="2_fspc4"]
+[ext_resource type="Texture2D" uid="uid://dp7dc0scnjmu5" path="res://assets/lamb head.png" id="3_fsy58"]
+
+[sub_resource type="Animation" id="Animation_1vdh1"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ears:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0025046, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.034906585, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.034906585, 0.017453292]
+}
+
+[sub_resource type="Animation" id="Animation_78s7f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ears:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lwlgm"]
+_data = {
+&"Idle": SubResource("Animation_1vdh1"),
+&"RESET": SubResource("Animation_78s7f")
+}
+
+[node name="AnimationforSheep1" type="Node2D"]
+
+[node name="Body_Standing" type="Sprite2D" parent="."]
+position = Vector2(135, 88)
+scale = Vector2(0.29833335, 0.28349286)
+texture = ExtResource("1_ukuvd")
+
+[node name="Ears" type="Sprite2D" parent="."]
+position = Vector2(144, 104)
+scale = Vector2(0.31555557, 0.42623603)
+texture = ExtResource("2_fspc4")
+
+[node name="Head" type="Sprite2D" parent="."]
+position = Vector2(140, 89.00001)
+scale = Vector2(0.29111108, 0.32177034)
+texture = ExtResource("3_fsy58")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+reset_on_save = false
+libraries = {
+&"": SubResource("AnimationLibrary_lwlgm")
+}
+autoplay = "Idle"

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkt0c4o7u5tvp"
+path="res://.godot/imported/lv1_Polka Põdrajaht long clip.wav-c19ef105f417cc3fc4cb37a3f478adf9.sample"
+
+[deps]
+
+source_file="res://assets/music/lv1_Polka Põdrajaht long clip.wav"
+dest_files=["res://.godot/imported/lv1_Polka Põdrajaht long clip.wav-c19ef105f417cc3fc4cb37a3f478adf9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

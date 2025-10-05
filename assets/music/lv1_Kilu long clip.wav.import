@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chw1kjh3f85o5"
+path="res://.godot/imported/lv1_Kilu long clip.wav-6544feef057f9a5a9a8fc3a21763508b.sample"
+
+[deps]
+
+source_file="res://assets/music/lv1_Kilu long clip.wav"
+dest_files=["res://.godot/imported/lv1_Kilu long clip.wav-6544feef057f9a5a9a8fc3a21763508b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cm3yt04v7bltd"
+path="res://.godot/imported/lv1_Paaveljoni long clip.wav-2b43a99f9cb70e5f57fc5edfc956220d.sample"
+
+[deps]
+
+source_file="res://assets/music/lv1_Paaveljoni long clip.wav"
+dest_files=["res://.godot/imported/lv1_Paaveljoni long clip.wav-2b43a99f9cb70e5f57fc5edfc956220d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

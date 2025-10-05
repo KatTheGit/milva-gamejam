@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://4c66cy2h4fau"
+path="res://.godot/imported/lv2_Parmupilli Polka longer clip.wav-fcd75e2127a409e937b3ca8424c34229.sample"
+
+[deps]
+
+source_file="res://assets/music/lv2_Parmupilli Polka longer clip.wav"
+dest_files=["res://.godot/imported/lv2_Parmupilli Polka longer clip.wav-fcd75e2127a409e937b3ca8424c34229.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
