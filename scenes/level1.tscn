@@ -1,16 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://dj6w5a0pf71xv"]
+[gd_scene load_steps=4 format=3 uid="uid://dj6w5a0pf71xv"]
 
 [ext_resource type="Texture2D" uid="uid://ctpcvg83a1p8c" path="res://assets/Background1.png" id="1_m7ahb"]
-[ext_resource type="Texture2D" uid="uid://bui5mwfrb02c7" path="res://assets/milvi.png" id="2_wwpf4"]
-[ext_resource type="Texture2D" uid="uid://e446whmbansk" path="res://assets/lamb.png" id="3_m7ahb"]
+[ext_resource type="PackedScene" uid="uid://bhm8xu5vajbes" path="res://scenes/node_2d.tscn" id="3_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://bwbqtt67wnuaw" path="res://animations/animationfor_sheep_1.tscn" id="5_ru4tf"]
 
-[node name="Node2D" type="Node2D"]
+[node name="level1" type="Node2D"]
 z_index = -5
 
 [node name="Background" type="Node2D" parent="."]
 position = Vector2(-480, -270)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.5, 0.53)
 
 [node name="TextureRect" type="TextureRect" parent="Background"]
 offset_right = 40.0
@@ -18,17 +17,14 @@ offset_bottom = 40.0
 texture = ExtResource("1_m7ahb")
 metadata/_edit_use_anchors_ = true
 
-[node name="Kid" type="Sprite2D" parent="."]
-position = Vector2(-75, 55)
-scale = Vector2(0.3235294, 0.32352942)
-texture = ExtResource("2_wwpf4")
-
-[node name="Lamb1" type="Sprite2D" parent="."]
-position = Vector2(-333, 130)
-scale = Vector2(0.28070182, 0.2807018)
-texture = ExtResource("3_m7ahb")
-flip_h = true
-
-[node name="AnimationforSheep2" parent="." instance=ExtResource("5_ru4tf")]
+[node name="Lamb2" parent="." instance=ExtResource("5_ru4tf")]
 position = Vector2(-147.00002, -66)
 scale = Vector2(2.115, 2.115)
+
+[node name="Lamb1" parent="." instance=ExtResource("5_ru4tf")]
+position = Vector2(-111, -28)
+scale = Vector2(-1.685, 1.685)
+
+[node name="Node2D" parent="." instance=ExtResource("3_m7ahb")]
+position = Vector2(-244, -55)
+scale = Vector2(0.63, 0.63)

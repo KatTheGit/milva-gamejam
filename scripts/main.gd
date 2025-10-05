@@ -8,7 +8,7 @@ var level2 = preload("res://scenes/level2.tscn")
 @export var option_container: Node2D
 ## How much the option is shrunk during the animation.
 ## 1.0 = not shrunk at all, 0.1 = super small
-@export var bobbing: float = 0.95
+@export var bobbing: float = 0.99
 @export var option_x_spacing: float = 250.0
 @export var option_y_spacing: float = 120.0
 @onready var audio_player = $AudioStreamPlayer2D
@@ -162,6 +162,7 @@ var randomised_levels = [0, 1, 2, 3]
 func _ready() -> void:
 	self.add_child(level1.instantiate())
 	randomised_levels.shuffle()
+	print_tree_pretty()
 	
 
 var song_long;
@@ -285,6 +286,10 @@ func was_selected(identifier: int):
 				1: sleep_time = 17.46
 				2: sleep_time = 12.60
 				3: sleep_time = 12.38
+				
+		var lamb1: Node2D = $"./level1/Lamb1"
+		#lamb1.play("Crouching_win")
+		
 		await get_tree().create_timer(sleep_time).timeout
 	else:
 		print("Wrong option! You are forever banished")

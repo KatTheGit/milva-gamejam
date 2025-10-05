@@ -20,7 +20,7 @@ var shitfuck: bool = false;
 var shitfuck2: bool = false;
 func _physics_process(delta: float) -> void:
 	var period: float = 1.0 / (bpm/60.0) # Period
-	var size = 15.0/(bobbing*2.0)
+	var size = 1.0
 
 	period_counter += delta
 	# reset

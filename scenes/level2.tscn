@@ -1,11 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://htq6ug6jm25y"]
+[gd_scene load_steps=4 format=3 uid="uid://htq6ug6jm25y"]
 
 [ext_resource type="Texture2D" uid="uid://bqf7ni1hikek2" path="res://assets/Background2.png" id="1_2k3dv"]
-[ext_resource type="Texture2D" uid="uid://bui5mwfrb02c7" path="res://assets/milvi.png" id="2_alqfr"]
-[ext_resource type="Texture2D" uid="uid://e446whmbansk" path="res://assets/lamb.png" id="3_yqkch"]
-[ext_resource type="PackedScene" uid="uid://bwbqtt67wnuaw" path="res://animations/animationfor_sheep_1.tscn" id="4_6ep0u"]
+[ext_resource type="Texture2D" uid="uid://uv2i7pf53mou" path="res://assets/boy.png" id="2_2k3dv"]
+[ext_resource type="Texture2D" uid="uid://cf3e3tw7jwk8r" path="res://assets/cow.png" id="3_4038r"]
 
-[node name="Node2D" type="Node2D"]
+[node name="level2" type="Node2D"]
 z_index = -5
 
 [node name="Background" type="Node2D" parent="."]
@@ -19,16 +18,30 @@ texture = ExtResource("1_2k3dv")
 metadata/_edit_use_anchors_ = true
 
 [node name="Kid" type="Sprite2D" parent="."]
-position = Vector2(-75, 55)
+position = Vector2(-110, 89)
 scale = Vector2(0.3235294, 0.32352942)
-texture = ExtResource("2_alqfr")
+texture = ExtResource("2_2k3dv")
 
-[node name="Lamb1" type="Sprite2D" parent="."]
-position = Vector2(-333, 130)
-scale = Vector2(0.28070182, 0.2807018)
-texture = ExtResource("3_yqkch")
-flip_h = true
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-349, -1)
+rotation = -0.14835298
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("3_4038r")
 
-[node name="AnimationforSheep2" parent="." instance=ExtResource("4_6ep0u")]
-position = Vector2(-147.00002, -66)
-scale = Vector2(2.115, 2.115)
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+position = Vector2(-209, -4)
+rotation = 0.22514747
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_4038r")
+
+[node name="Sprite2D3" type="Sprite2D" parent="."]
+position = Vector2(280, -7.9999995)
+rotation = 0.2617994
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("3_4038r")
+
+[node name="Sprite2D4" type="Sprite2D" parent="."]
+position = Vector2(113.00001, -10.999999)
+rotation = -0.1850049
+scale = Vector2(0.14, 0.14)
+texture = ExtResource("3_4038r")

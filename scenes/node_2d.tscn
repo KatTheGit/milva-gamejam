@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhm8xu5vajbes"]
+
+[ext_resource type="Texture2D" uid="uid://cpalnsabdcvhd" path="res://assets/milvi-1.png" id="1_3j8pn"]
+[ext_resource type="Texture2D" uid="uid://ctwlgay10jhil" path="res://assets/milvi-2.png" id="2_p5m3x"]
+
+[sub_resource type="Animation" id="Animation_ggdpv"]
+resource_name = "Dancing"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Upperbody:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.034906585, 0.0, 0.0017453292, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_bitoo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Upperbody:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5vjvm"]
+_data = {
+&"Dancing": SubResource("Animation_ggdpv"),
+&"RESET": SubResource("Animation_bitoo")
+}
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Upperbody" type="Sprite2D" parent="."]
+position = Vector2(269, 184)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_3j8pn")
+
+[node name="Lowerbody" type="Sprite2D" parent="."]
+position = Vector2(269, 184)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_p5m3x")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_5vjvm")
+}
+autoplay = "Dancing"
